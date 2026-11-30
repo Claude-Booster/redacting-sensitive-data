@@ -10,7 +10,7 @@ metadata:
   maturity: beta
   owner: ACME
   deployment: Local-first
-  tags: [data, claude-code, agent-skills, secure-by-default, enterprise, automation, reasoning, productivity]
+  tags: "data, claude-code, agent-skills, secure-by-default, enterprise, automation, reasoning, productivity"
 compatibility: >-
   Claude Code 2.x; portable to Codex/Cursor via the agentskills.io SKILL.md open spec. See deployment notes; secure-by-default, least-privilege configuration.
 ---

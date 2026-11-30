@@ -11,6 +11,16 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Hardening files are repository tooling, not part of the skill (see the submission set).
+REPO_INFRA = (".git", ".githooks", ".github", ".gitignore", "CLAUDE.md")
+
+
+def skill_files():
+    for p in ROOT.rglob("*"):
+        if p.relative_to(ROOT).parts[0] in REPO_INFRA:
+            continue
+        yield p
+
 sys.path.insert(0, str(ROOT / "scripts"))
 import redact  # noqa: E402
 
@@ -329,7 +339,7 @@ class TestSkillValidator(unittest.TestCase):
         self.assertEqual((ROOT / ".gitattributes").read_text().strip(), "* text=auto eol=lf")
 
     def test_no_forbidden_or_hidden_content(self):
-        for p in ROOT.rglob("*"):
+        for p in skill_files():
             if not p.is_file() or "__pycache__" in p.parts:
                 continue
             if p.suffix not in (".md", ".json", ".py", ".svg", ".txt", ""):
@@ -367,7 +377,7 @@ class TestSkillValidator(unittest.TestCase):
 
     def test_no_absolute_paths(self):
         pat = re.compile(r"[A-Za-z]:\\\\?Users|/home/\w+|/Users/\w+")
-        for p in ROOT.rglob("*"):
+        for p in skill_files():
             if p.is_file() and p.suffix in (".md", ".py", ".json", ".svg"):
                 self.assertIsNone(pat.search(p.read_text(encoding="utf-8")), p.name)
 
