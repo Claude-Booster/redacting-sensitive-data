@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="200" viewBox="0 0 900 200" role="img" aria-labelledby="t d">
+  <title id="t">Scorecard</title>
+  <desc id="d">52 of 52 tests pass, SkillSpector static scan 0 findings, risk 0 SAFE</desc>
+  <rect width="900" height="200" fill="#16212a"/>
+  <g font-family="Verdana, sans-serif" fill="#f2f0ea">
+    <text x="40" y="52" font-size="22">Scorecard</text>
+    <rect x="40" y="80" width="250" height="90" rx="8" fill="#1f6f55"/>
+    <text x="60" y="118" font-size="34" font-family="Consolas, monospace">52 / 52</text>
+    <text x="60" y="148" font-size="14">unit tests passing</text>
+    <rect x="320" y="80" width="250" height="90" rx="8" fill="#1f6f55"/>
+    <text x="340" y="118" font-size="34" font-family="Consolas, monospace">0</text>
+    <text x="340" y="148" font-size="14">SkillSpector static findings</text>
+    <rect x="600" y="80" width="260" height="90" rx="8" fill="#2a3a46"/>
+    <text x="620" y="118" font-size="34" font-family="Consolas, monospace">6 evals</text>
+    <text x="620" y="148" font-size="14">scenarios in eval.json</text>
+  </g>
+</svg>
