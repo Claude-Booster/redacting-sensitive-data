@@ -1,9 +1,8 @@
 ---
 name: redacting-sensitive-data
-description: >-
-  Detects and redacts PII, secrets, and confidential identifiers in text, logs, and documents before they are shared, logged, or sent to another system, and returns a redaction report. Use when the user needs to sanitize content, remove secrets, or de-identify data.
+description: Detects and redacts PII, secrets, and confidential identifiers in text, logs, and documents before they are shared, logged, or sent to another system, and returns a redaction report. Use when the user needs to sanitize content, remove secrets, or de-identify data.
 license: MIT
-allowed-tools: [Read, Write, Edit, Grep]
+allowed-tools: Read, Write, Edit, Grep
 metadata:
   version: 0.1.0
   category: Data Protection / DLP
@@ -11,8 +10,7 @@ metadata:
   owner: ACME
   deployment: Local-first
   tags: "data, claude-code, agent-skills, secure-by-default, enterprise, automation, reasoning, productivity"
-compatibility: >-
-  Claude Code 2.x; portable to Codex/Cursor via the agentskills.io SKILL.md open spec. See deployment notes; secure-by-default, least-privilege configuration.
+compatibility: Claude Code 2.x; portable to Codex/Cursor via the agentskills.io SKILL.md open spec. See deployment notes; secure-by-default, least-privilege configuration.
 ---
 
 # Redacting Sensitive Data
