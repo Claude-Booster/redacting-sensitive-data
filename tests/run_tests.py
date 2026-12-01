@@ -288,7 +288,7 @@ class TestPatternsData(unittest.TestCase):
 FORBIDDEN_RE = [r"cu" + r"rl\s*\|\s*(?:s" + r"h|ba" + r"sh)", r"\.e" + r"nv\b", r"\.mc" + r"p\.json", r"<!" + r"--"]
 BAD_CALLS = {"ev" + "al", "ex" + "ec", "com" + "pile", "__imp" + "ort__"}
 BAD_MODULES = {"sub" + "process", "pic" + "kle", "soc" + "ket", "url" + "lib", "req" + "uests", "http", "ctypes"}
-SPEC_TOOLS = "[Read, Write, Edit, Grep]"
+SPEC_TOOLS = ["Read", "Write", "Edit", "Grep"]
 
 
 def frontmatter(text):
@@ -307,12 +307,12 @@ class TestSkillValidator(unittest.TestCase):
         name = "redacting-sensitive-data"
         self.assertLessEqual(len(name), 64)
         self.assertFalse({"claude", "anthropic"} & set(name.split("-")))
-        desc = re.search(r"description: >-\n((?:  .*\n?)+)", self.fm).group(1)
-        desc = " ".join(l.strip() for l in desc.splitlines())
+        desc = re.search(r"(?m)^description: (.+)$", self.fm).group(1).strip()
         self.assertLessEqual(len(desc), 1024)
         self.assertNotRegex(desc, r"[<>]")
         self.assertIn("Use when", desc)
-        self.assertIn("allowed-tools: " + SPEC_TOOLS, self.fm)
+        tools = re.search(r"(?m)^allowed-tools: (.+)$", self.fm).group(1)
+        self.assertEqual([t.strip() for t in tools.split(",")], SPEC_TOOLS)
         self.assertIn("license: MIT", self.fm)
         self.assertIn("owner: ACME", self.fm)
         self.assertNotIn("TODO", self.fm)
