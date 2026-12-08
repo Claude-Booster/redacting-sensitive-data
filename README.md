@@ -57,7 +57,7 @@ A full 8-line log, the report, and a fail-closed PDF variant are in `references/
 - Fail closed on binary, non-UTF-8, oversized, or container files.
 - Original is never edited in place; replacing it needs explicit approval.
 - Helper script: stdlib only, read-only, no process spawning, no dynamic code, patterns kept in data.
-- Measured: 52 of 52 unit tests pass; SkillSpector static scan (no LLM stage run) reported 0 findings, risk 0.
+- Measured: 52 of 52 unit tests pass; SkillSpector static and LLM stages (claude_cli provider, 2.13.9, run alone on the release tree, self-run, not an NVIDIA review) reported 0 findings, risk 0 (SAFE).
 
 ## Composability
 

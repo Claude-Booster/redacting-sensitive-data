@@ -20,4 +20,4 @@ Defects found and fixed during the build and review: card fixture was not Luhn-v
 
 Behaviors that depend on model reasoning (contextual names and hosts, confidence labels, human gate) are covered by the worked-example checklist and eval.json expected behaviors, not by automated execution.
 
-SkillSpector static scan (LLM stage not run): 0 findings, risk 0, completeness complete.
+SkillSpector 2.13.9, static and LLM stages (claude_cli provider), run alone on the release tree of this repository: analysis complete, 0 findings, risk 0 (SAFE), no baseline. This is a self-run scan, not an NVIDIA review or certification.
